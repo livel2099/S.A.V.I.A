@@ -5,11 +5,37 @@ const path = require("node:path");
 const { URL } = require("node:url");
 
 const ROOT_DIR = __dirname;
+
+function loadLocalEnv(filePath = path.join(ROOT_DIR, ".env")) {
+  if (!fs.existsSync(filePath)) return;
+
+  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+  lines.forEach((line) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) return;
+
+    const match = trimmed.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+    if (!match) return;
+
+    const [, key, rawValue] = match;
+    if (Object.prototype.hasOwnProperty.call(process.env, key)) return;
+
+    let value = rawValue.trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    process.env[key] = value;
+  });
+}
+
+loadLocalEnv();
+
 const DATA_DIR = path.join(ROOT_DIR, "data");
 const DATA_FILE = process.env.SAVIA_DATA_FILE
   ? path.resolve(process.env.SAVIA_DATA_FILE)
   : path.join(DATA_DIR, "db.json");
 const PORT = Number(process.env.PORT || 4175);
+const HOST = process.env.HOST || "0.0.0.0";
 const SECRET = process.env.SAVIA_SECRET || "savia-local-mvp-secret";
 const SATELLITE_CONFIG = {
   mode: process.env.SAVIA_SATELLITE_MODE || "demo",
@@ -613,6 +639,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`S.A.V.I.A MVP running on http://127.0.0.1:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`S.A.V.I.A MVP running on http://${HOST}:${PORT}`);
 });

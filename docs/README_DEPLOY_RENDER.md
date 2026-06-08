@@ -18,7 +18,8 @@ Configuracion esperada:
 | Build Command | `npm install` |
 | Start Command | `npm start` |
 | Health Check Path | `/api/health` |
-| Puerto | Render inyecta `PORT`; el backend ya usa `process.env.PORT` |
+| Puerto | Render usa `PORT`; el backend ya usa `process.env.PORT` |
+| Host | `0.0.0.0` |
 | Persistencia actual | `data/db.json` |
 
 El backend ya esta preparado para Render porque `server.js` usa:
@@ -27,7 +28,7 @@ El backend ya esta preparado para Render porque `server.js` usa:
 const PORT = Number(process.env.PORT || 4175);
 ```
 
-Render exige que el servicio HTTP escuche el puerto definido por la variable `PORT`, por lo que no hay que hardcodear `4175` en produccion.
+Render exige que el servicio HTTP escuche en `0.0.0.0` y use el puerto definido por la variable `PORT`, por lo que no hay que hardcodear `4175` ni `127.0.0.1` en produccion.
 
 ## 2. Checklist previo
 
@@ -83,6 +84,8 @@ Variables minimas recomendadas:
 | Variable | Obligatoria | Uso |
 | --- | --- | --- |
 | `NODE_ENV` | Recomendada | Usar `production` |
+| `HOST` | Si en Render | Usar `0.0.0.0` |
+| `PORT` | Si se define manualmente | Usar `10000` o el valor configurado en Render |
 | `SAVIA_SECRET` | Si | Firma de tokens demo |
 | `SAVIA_DATA_FILE` | Recomendada si hay disco | Ruta persistente para `db.json` |
 | `SAVIA_SATELLITE_MODE` | Recomendada | `demo`, `credentialed`, `production` |
@@ -96,6 +99,8 @@ Ejemplo:
 
 ```text
 NODE_ENV=production
+HOST=0.0.0.0
+PORT=10000
 SAVIA_SECRET=generar-un-secreto-largo-y-unico
 SAVIA_SATELLITE_MODE=demo
 SAVIA_SATELLITE_TIMEOUT_MS=15000

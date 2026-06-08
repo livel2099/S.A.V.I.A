@@ -52,6 +52,24 @@ node server.js
 
 `npm.cmd run check` ejecuta validacion sintactica de `server.js` y `app.js`, y despues corre la regresion automatizada completa.
 
+## Variables de entorno
+
+El servidor carga `.env` automaticamente si existe. La plantilla versionable esta en `.env.example`.
+
+Variables locales incluidas:
+
+```text
+NODE_ENV=development
+PORT=4175
+HOST=127.0.0.1
+SAVIA_SECRET=savia-local-development-secret-change-before-public-demo
+SAVIA_DATA_FILE=./data/db.json
+SAVIA_SATELLITE_MODE=demo
+SAVIA_SATELLITE_TIMEOUT_MS=15000
+```
+
+En Render, cargar estas variables desde el panel de Environment y no subir secretos reales al repositorio. Para Web Service, usar `HOST=0.0.0.0`; Render recomienda escuchar el puerto definido por `PORT`.
+
 ## Integracion satelital
 
 El backend expone un contrato de readiness para integrar CONAE/SAOCOM cuando lleguen las credenciales:
