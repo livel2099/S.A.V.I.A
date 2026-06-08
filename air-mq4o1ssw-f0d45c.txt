@@ -1,0 +1,10 @@
+Reporte IA - dengue ambiental en Ribera del Rio Arias
+Humedad SAR elevada, cuerpos de agua y reportes comunitarios indican prioridad para riesgo hidrico-sanitario. El score territorial actual es 92/100 y la ruta recomendada es SAVIA alerta temprana.
+Evidencia:
+Variables: NDVI 0.46, NDWI 0.44, LST 31.1 C, humedad SAR 83%.
+Capas activas: CONAE SAOCOM SAR L-band.
+Reportes comunitarios vinculados: 2.
+Recomendaciones:
+Solicitar escena SAR prioritaria y validar persistencia de humedad.
+Cruzar reportes georreferenciados con drenajes y zonas bajas.
+Emitir alerta preventiva con revision humana.

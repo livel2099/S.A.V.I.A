@@ -1,0 +1,1671 @@
+{
+  "settings": {
+    "projectName": "S.A.V.I.A",
+    "projectFullName": "Sistema de Analisis y Vigilancia Inteligente Ambiental",
+    "pilotTerritory": "San Lorenzo, Salta, Argentina",
+    "mission": "Convertir Space Data + IA + conocimiento territorial en accion ambiental y sanitaria preventiva.",
+    "approval": {
+      "provider": "CONAE Argentina",
+      "status": "aprobado",
+      "scope": "Acceso a imagenes satelitales y radares para procesamiento de datos ambientales y territoriales.",
+      "nextMilestone": "Alta de credenciales, protocolo de entrega y definicion de productos SAOCOM/SAR prioritarios."
+    },
+    "riskFormula": "Riesgo = Amenaza ambiental + Exposicion + Vulnerabilidad - Capacidad de respuesta",
+    "retentionDays": 180,
+    "humanReviewRequired": true,
+    "updatedAt": "2026-06-08T23:18:21.853Z"
+  },
+  "users": [
+    {
+      "id": "usr-admin",
+      "name": "Administracion S.A.V.I.A",
+      "email": "admin@savia.local",
+      "role": "admin",
+      "status": "active",
+      "passwordHash": "b39cf52911a34c79761071dc11f84051306d7b0e731949f0f2b4f67c0eaa7ee0",
+      "createdAt": "2026-06-06T03:00:00.000Z"
+    },
+    {
+      "id": "usr-ops",
+      "name": "Operador Territorial",
+      "email": "operador@savia.local",
+      "role": "operator",
+      "status": "active",
+      "passwordHash": "c7084fa2aaba1fd9926ce613786d664d791c4747f8bb4890459824f12df0eb8f",
+      "createdAt": "2026-06-06T03:00:00.000Z"
+    },
+    {
+      "id": "usr-conae",
+      "name": "Enlace CONAE",
+      "email": "conae@savia.local",
+      "role": "partner",
+      "status": "active",
+      "passwordHash": "c8cbea6124951e97eae2d6295b784160d14134e7078880784d0cff3f789e3dfc",
+      "createdAt": "2026-06-06T03:00:00.000Z"
+    }
+  ],
+  "zones": [
+    {
+      "id": "yungas",
+      "name": "Corredor de Yungas",
+      "type": "ecosistema sensible",
+      "riskLevel": "critico",
+      "riskScore": 90,
+      "priority": 1,
+      "population": 4200,
+      "ecosystem": "Yungas y corredores de biodiversidad",
+      "recommendedRoute": "SAVIA ambiental",
+      "coordinates": {
+        "x": 24,
+        "y": 34
+      },
+      "variables": {
+        "ndvi": 0.51,
+        "ndwi": 0.18,
+        "lst": 33.2,
+        "sarMoisture": 48,
+        "urbanPressure": 71,
+        "healthExposure": 54
+      },
+      "summary": "Presion urbana creciente sobre ecosistemas sensibles y variacion de cobertura vegetal detectada en lectura multitemporal.",
+      "recommendations": [
+        "Priorizar analisis multitemporal NDVI con escenas CONAE/Sentinel.",
+        "Cruzar expansion urbana con areas naturales y reportes locales.",
+        "Generar reporte ambiental para decision municipal."
+      ]
+    },
+    {
+      "id": "urbana",
+      "name": "Villa San Lorenzo urbana",
+      "type": "ambiente construido",
+      "riskLevel": "alto",
+      "riskScore": 76,
+      "priority": 3,
+      "population": 11600,
+      "ecosystem": "Area urbana con islas de calor y presion de servicios",
+      "recommendedRoute": "SAVIA salud publica",
+      "coordinates": {
+        "x": 58,
+        "y": 58
+      },
+      "variables": {
+        "ndvi": 0.39,
+        "ndwi": 0.12,
+        "lst": 39.4,
+        "sarMoisture": 36,
+        "urbanPressure": 82,
+        "healthExposure": 73
+      },
+      "summary": "Baja cobertura vegetal, temperatura superficial elevada y exposicion poblacional compatible con prevencion por calor y dengue ambiental.",
+      "recommendations": [
+        "Mapear manzanas con baja sombra y alta temperatura.",
+        "Activar comunicacion preventiva para grupos vulnerables.",
+        "Planificar campana de descacharrado segun humedad y densidad."
+      ]
+    },
+    {
+      "id": "ribera",
+      "name": "Ribera del Rio Arias",
+      "type": "riesgo hidrico-sanitario",
+      "riskLevel": "critico",
+      "riskScore": 92,
+      "priority": 2,
+      "population": 5300,
+      "ecosystem": "Cuerpo de agua, ribera e infraestructura sensible",
+      "recommendedRoute": "SAVIA alerta temprana",
+      "coordinates": {
+        "x": 42,
+        "y": 73
+      },
+      "variables": {
+        "ndvi": 0.46,
+        "ndwi": 0.44,
+        "lst": 31.1,
+        "sarMoisture": 83,
+        "urbanPressure": 58,
+        "healthExposure": 79
+      },
+      "summary": "Humedad SAR elevada, cuerpos de agua y reportes comunitarios indican prioridad para riesgo hidrico-sanitario.",
+      "recommendations": [
+        "Solicitar escena SAR prioritaria y validar persistencia de humedad.",
+        "Cruzar reportes georreferenciados con drenajes y zonas bajas.",
+        "Emitir alerta preventiva con revision humana."
+      ]
+    },
+    {
+      "id": "quebrada",
+      "name": "Quebrada de San Lorenzo",
+      "type": "incendio y humo",
+      "riskLevel": "alto",
+      "riskScore": 81,
+      "priority": 4,
+      "population": 2900,
+      "ecosystem": "Ladera, quebrada y vegetacion sensible",
+      "recommendedRoute": "SAVIA respuesta ambiental",
+      "coordinates": {
+        "x": 72,
+        "y": 29
+      },
+      "variables": {
+        "ndvi": 0.49,
+        "ndwi": 0.09,
+        "lst": 37.8,
+        "sarMoisture": 29,
+        "urbanPressure": 45,
+        "healthExposure": 61
+      },
+      "summary": "Sequedad vegetal, focos de calor simulados y exposicion a humo exigen monitoreo de alerta temprana.",
+      "recommendations": [
+        "Contrastar focos termicos con escena optica/radar.",
+        "Generar lectura de cicatriz y direccion de avance.",
+        "Derivar riesgo respiratorio a salud publica si persiste."
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "conae-saocom-sar",
+      "name": "CONAE SAOCOM SAR L-band",
+      "source": "CONAE",
+      "type": "radar SAR",
+      "enabled": true,
+      "status": "aprobado - pendiente credenciales",
+      "confidence": 96,
+      "resolution": "10-30 m segun producto",
+      "lastUpdate": "2026-06-08T03:42:55.185Z",
+      "description": "Capa prioritaria para humedad, inundabilidad, nubes, humo y observacion nocturna."
+    },
+    {
+      "id": "sentinel-2-ndvi",
+      "name": "Sentinel-2 NDVI multitemporal",
+      "source": "Copernicus",
+      "type": "optico multiespectral",
+      "enabled": false,
+      "status": "demo abierto",
+      "confidence": 92,
+      "resolution": "10 m",
+      "lastUpdate": "2026-06-08T03:40:34.892Z",
+      "description": "Cobertura vegetal, cambios de uso del suelo y validacion visual."
+    },
+    {
+      "id": "landsat-lst",
+      "name": "Landsat LST temperatura superficial",
+      "source": "USGS/NASA",
+      "type": "termico",
+      "enabled": false,
+      "status": "demo abierto",
+      "confidence": 86,
+      "resolution": "30-100 m",
+      "lastUpdate": "2026-06-08T03:40:34.892Z",
+      "description": "Islas de calor, estres termico y exposicion sanitaria."
+    },
+    {
+      "id": "viirs-fire",
+      "name": "VIIRS/MODIS focos de calor",
+      "source": "NASA FIRMS",
+      "type": "termico casi real",
+      "enabled": false,
+      "status": "demo abierto",
+      "confidence": 90,
+      "resolution": "375 m / 1 km",
+      "lastUpdate": "2026-06-08T03:40:34.892Z",
+      "description": "Alertas tempranas por fuego, humo y anomalias termicas."
+    },
+    {
+      "id": "community-gps",
+      "name": "Reportes comunitarios GPS",
+      "source": "S.A.V.I.A app",
+      "type": "validacion local",
+      "enabled": false,
+      "status": "operativo local",
+      "confidence": 77,
+      "resolution": "punto georreferenciado",
+      "lastUpdate": "2026-06-08T03:40:34.892Z",
+      "description": "Observaciones locales, denuncias ambientales y validacion territorial."
+    }
+  ],
+  "alerts": [
+    {
+      "id": "alt-mq4o1jf8-a40812",
+      "zoneId": "yungas",
+      "type": "riesgo ambiental-sanitario",
+      "severity": "R3",
+      "status": "closed",
+      "title": "Alerta preventiva territorial",
+      "summary": "Evento creado desde el dashboard S.A.V.I.A con datos multifuente.",
+      "createdAt": "2026-06-08T03:43:18.164Z",
+      "owner": "admin@savia.local"
+    },
+    {
+      "id": "alt-mq4ny8xw-a757f0",
+      "zoneId": "yungas",
+      "type": "riesgo ambiental-sanitario",
+      "severity": "R3",
+      "status": "open",
+      "title": "Alerta preventiva territorial",
+      "summary": "Evento creado desde el dashboard S.A.V.I.A con datos multifuente.",
+      "createdAt": "2026-06-08T03:40:44.612Z",
+      "owner": "admin@savia.local"
+    },
+    {
+      "id": "alt-001",
+      "zoneId": "ribera",
+      "type": "riesgo hidrico-sanitario",
+      "severity": "R4",
+      "status": "open",
+      "title": "Humedad SAR elevada en ribera",
+      "summary": "La capa SAR y reportes locales sugieren agua estancada persistente.",
+      "createdAt": "2026-06-06T02:15:00.000Z",
+      "owner": "operador@savia.local"
+    },
+    {
+      "id": "alt-002",
+      "zoneId": "quebrada",
+      "type": "incendio y humo",
+      "severity": "R3",
+      "status": "triage",
+      "title": "Anomalia termica en quebrada",
+      "summary": "Foco de calor simulado con baja humedad vegetal y exposicion respiratoria.",
+      "createdAt": "2026-06-06T02:45:00.000Z",
+      "owner": "admin@savia.local"
+    }
+  ],
+  "communityReports": [
+    {
+      "id": "rep-mq4o28r3-11cd24",
+      "zoneId": "ribera",
+      "category": "Agua estancada",
+      "description": "Observación local para validar señal satelital.",
+      "confidence": 78,
+      "status": "pending",
+      "createdAt": "2026-06-08T03:43:50.991Z"
+    },
+    {
+      "id": "rep-mq2pai12-84ca88",
+      "zoneId": "yungas",
+      "category": "Agua estancada",
+      "description": "Observación local para validar señal satelital.",
+      "confidence": 78,
+      "status": "pending",
+      "createdAt": "2026-06-06T18:42:43.526Z"
+    },
+    {
+      "id": "rep-mq2nnvzi-c53705",
+      "zoneId": "ribera",
+      "category": "Agua estancada",
+      "description": "Observación local para validar señal satelital.",
+      "confidence": 78,
+      "status": "pending",
+      "createdAt": "2026-06-06T17:57:08.910Z"
+    },
+    {
+      "id": "rep-001",
+      "zoneId": "ribera",
+      "category": "Agua estancada",
+      "description": "Acumulacion en calle baja luego de lluvia.",
+      "confidence": 82,
+      "status": "validated",
+      "createdAt": "2026-06-06T01:40:00.000Z"
+    },
+    {
+      "id": "rep-002",
+      "zoneId": "quebrada",
+      "category": "Humo visible",
+      "description": "Columna leve en sector alto de ladera.",
+      "confidence": 74,
+      "status": "pending",
+      "createdAt": "2026-06-06T02:10:00.000Z"
+    }
+  ],
+  "reports": [
+    {
+      "id": "air-mq4o1ssw-f0d45c",
+      "zoneId": "ribera",
+      "eventType": "dengue ambiental",
+      "title": "Reporte IA - dengue ambiental en Ribera del Rio Arias",
+      "severity": "R4",
+      "summary": "Humedad SAR elevada, cuerpos de agua y reportes comunitarios indican prioridad para riesgo hidrico-sanitario. El score territorial actual es 92/100 y la ruta recomendada es SAVIA alerta temprana.",
+      "evidence": [
+        "Variables: NDVI 0.46, NDWI 0.44, LST 31.1 C, humedad SAR 83%.",
+        "Capas activas: CONAE SAOCOM SAR L-band.",
+        "Reportes comunitarios vinculados: 2."
+      ],
+      "recommendations": [
+        "Solicitar escena SAR prioritaria y validar persistencia de humedad.",
+        "Cruzar reportes georreferenciados con drenajes y zonas bajas.",
+        "Emitir alerta preventiva con revision humana."
+      ],
+      "createdAt": "2026-06-08T03:43:30.320Z",
+      "createdBy": "admin@savia.local"
+    },
+    {
+      "id": "air-mq4nyd6y-467e62",
+      "zoneId": "yungas",
+      "eventType": "riesgo hídrico-sanitario",
+      "title": "Reporte IA - riesgo hídrico-sanitario en Corredor de Yungas",
+      "severity": "R4",
+      "summary": "Presion urbana creciente sobre ecosistemas sensibles y variacion de cobertura vegetal detectada en lectura multitemporal. El score territorial actual es 88/100 y la ruta recomendada es SAVIA ambiental.",
+      "evidence": [
+        "Variables: NDVI 0.51, NDWI 0.18, LST 33.2 C, humedad SAR 48%.",
+        "Capas activas: CONAE SAOCOM SAR L-band, Sentinel-2 NDVI multitemporal, Landsat LST temperatura superficial, VIIRS/MODIS focos de calor, Reportes comunitarios GPS.",
+        "Reportes comunitarios vinculados: 1."
+      ],
+      "recommendations": [
+        "Priorizar analisis multitemporal NDVI con escenas CONAE/Sentinel.",
+        "Cruzar expansion urbana con areas naturales y reportes locales.",
+        "Generar reporte ambiental para decision municipal."
+      ],
+      "createdAt": "2026-06-08T03:40:50.122Z",
+      "createdBy": "admin@savia.local"
+    },
+    {
+      "id": "air-mq2pb7ci-059dd1",
+      "zoneId": "ribera",
+      "eventType": "dengue ambiental",
+      "title": "Reporte IA - dengue ambiental en Ribera del Rio Arias",
+      "severity": "R4",
+      "summary": "Humedad SAR elevada, cuerpos de agua y reportes comunitarios indican prioridad para riesgo hidrico-sanitario. El score territorial actual es 90/100 y la ruta recomendada es SAVIA alerta temprana.",
+      "evidence": [
+        "Variables: NDVI 0.46, NDWI 0.44, LST 31.1 C, humedad SAR 83%.",
+        "Capas activas: CONAE SAOCOM SAR L-band.",
+        "Reportes comunitarios vinculados: 2."
+      ],
+      "recommendations": [
+        "Solicitar escena SAR prioritaria y validar persistencia de humedad.",
+        "Cruzar reportes georreferenciados con drenajes y zonas bajas.",
+        "Emitir alerta preventiva con revision humana."
+      ],
+      "createdAt": "2026-06-06T18:43:16.338Z",
+      "createdBy": "admin@savia.local"
+    },
+    {
+      "id": "air-mq2pb3px-8854e3",
+      "zoneId": "yungas",
+      "eventType": "ecosistema sensible",
+      "title": "Reporte IA - ecosistema sensible en Corredor de Yungas",
+      "severity": "R4",
+      "summary": "Presion urbana creciente sobre ecosistemas sensibles y variacion de cobertura vegetal detectada en lectura multitemporal. El score territorial actual es 88/100 y la ruta recomendada es SAVIA ambiental.",
+      "evidence": [
+        "Variables: NDVI 0.51, NDWI 0.18, LST 33.2 C, humedad SAR 48%.",
+        "Capas activas: CONAE SAOCOM SAR L-band.",
+        "Reportes comunitarios vinculados: 1."
+      ],
+      "recommendations": [
+        "Priorizar analisis multitemporal NDVI con escenas CONAE/Sentinel.",
+        "Cruzar expansion urbana con areas naturales y reportes locales.",
+        "Generar reporte ambiental para decision municipal."
+      ],
+      "createdAt": "2026-06-06T18:43:11.637Z",
+      "createdBy": "admin@savia.local"
+    },
+    {
+      "id": "air-mq2nmcq9-71554c",
+      "zoneId": "ribera",
+      "eventType": "calor extremo",
+      "title": "Reporte IA - calor extremo en Ribera del Rio Arias",
+      "severity": "R4",
+      "summary": "Humedad SAR elevada, cuerpos de agua y reportes comunitarios indican prioridad para riesgo hidrico-sanitario. El score territorial actual es 90/100 y la ruta recomendada es SAVIA alerta temprana.",
+      "evidence": [
+        "Variables: NDVI 0.46, NDWI 0.44, LST 31.1 C, humedad SAR 83%.",
+        "Capas activas: CONAE SAOCOM SAR L-band.",
+        "Reportes comunitarios vinculados: 1."
+      ],
+      "recommendations": [
+        "Solicitar escena SAR prioritaria y validar persistencia de humedad.",
+        "Cruzar reportes georreferenciados con drenajes y zonas bajas.",
+        "Emitir alerta preventiva con revision humana."
+      ],
+      "createdAt": "2026-06-06T17:55:57.297Z",
+      "createdBy": "admin@savia.local"
+    },
+    {
+      "id": "air-mq1uexwe-9cf07a",
+      "zoneId": "yungas",
+      "eventType": "ecosistema sensible",
+      "title": "Reporte IA - ecosistema sensible en Corredor de Yungas",
+      "severity": "R4",
+      "summary": "Presion urbana creciente sobre ecosistemas sensibles y variacion de cobertura vegetal detectada en lectura multitemporal. El score territorial actual es 84/100 y la ruta recomendada es SAVIA ambiental.",
+      "evidence": [
+        "Variables: NDVI 0.51, NDWI 0.18, LST 33.2 C, humedad SAR 48%.",
+        "Capas activas: CONAE SAOCOM SAR L-band, Sentinel-2 NDVI multitemporal, Landsat LST temperatura superficial, VIIRS/MODIS focos de calor, Reportes comunitarios GPS.",
+        "Reportes comunitarios vinculados: 0."
+      ],
+      "recommendations": [
+        "Priorizar analisis multitemporal NDVI con escenas CONAE/Sentinel.",
+        "Cruzar expansion urbana con areas naturales y reportes locales.",
+        "Generar reporte ambiental para decision municipal."
+      ],
+      "createdAt": "2026-06-06T04:18:22.622Z",
+      "createdBy": "admin@savia.local"
+    },
+    {
+      "id": "air-mq1uerzz-618c4c",
+      "zoneId": "yungas",
+      "eventType": "riesgo hidrico-sanitario",
+      "title": "Reporte IA - riesgo hidrico-sanitario en Corredor de Yungas",
+      "severity": "R4",
+      "summary": "Presion urbana creciente sobre ecosistemas sensibles y variacion de cobertura vegetal detectada en lectura multitemporal. El score territorial actual es 82/100 y la ruta recomendada es SAVIA ambiental.",
+      "evidence": [
+        "Variables: NDVI 0.51, NDWI 0.18, LST 33.2 C, humedad SAR 48%.",
+        "Capas activas: CONAE SAOCOM SAR L-band, Sentinel-2 NDVI multitemporal, Landsat LST temperatura superficial, VIIRS/MODIS focos de calor, Reportes comunitarios GPS.",
+        "Reportes comunitarios vinculados: 0."
+      ],
+      "recommendations": [
+        "Priorizar analisis multitemporal NDVI con escenas CONAE/Sentinel.",
+        "Cruzar expansion urbana con areas naturales y reportes locales.",
+        "Generar reporte ambiental para decision municipal."
+      ],
+      "createdAt": "2026-06-06T04:18:14.975Z",
+      "createdBy": "admin@savia.local"
+    },
+    {
+      "id": "air-001",
+      "zoneId": "ribera",
+      "eventType": "riesgo hidrico-sanitario",
+      "title": "Reporte IA - Riesgo hidrico-sanitario en Ribera del Rio Arias",
+      "severity": "R4",
+      "summary": "La zona presenta humedad SAR elevada, NDWI alto y reportes comunitarios compatibles con agua estancada.",
+      "recommendations": [
+        "Solicitar validacion territorial con equipo municipal.",
+        "Priorizar vigilancia de riesgo sanitario por agua estancada.",
+        "Mantener revision humana antes de emitir alerta operacional."
+      ],
+      "createdAt": "2026-06-06T02:20:00.000Z",
+      "createdBy": "admin@savia.local"
+    }
+  ],
+  "conaeJobs": [
+    {
+      "id": "job-mq4nxz8n-4bfd69",
+      "name": "SAOCOM evento crítico",
+      "sensor": "SAOCOM",
+      "productType": "SAR L-band humedad/inundabilidad",
+      "zoneId": "urbana",
+      "cadence": "bajo demanda",
+      "status": "processed",
+      "lastRun": "2026-06-08T03:42:54.412Z",
+      "nextRun": "2026-06-16T03:42:54.412Z",
+      "steps": [
+        "solicitud escena",
+        "preproceso",
+        "fusion GIS",
+        "score riesgo"
+      ],
+      "runNow": true
+    },
+    {
+      "id": "job-mq1ui6ii-84684f",
+      "name": "SAOCOM evento critico",
+      "sensor": "SAOCOM",
+      "productType": "SAR L-band humedad/inundabilidad",
+      "zoneId": "urbana",
+      "cadence": "bajo demanda",
+      "status": "processed",
+      "lastRun": "2026-06-07T03:50:26.377Z",
+      "nextRun": "2026-06-15T03:50:26.377Z",
+      "steps": [
+        "solicitud escena",
+        "preproceso",
+        "fusion GIS",
+        "score riesgo"
+      ],
+      "runNow": true
+    },
+    {
+      "id": "job-mq1ue703-72fb73",
+      "name": "SAOCOM evento critico",
+      "sensor": "SAOCOM",
+      "productType": "SAR L-band humedad/inundabilidad",
+      "zoneId": "ribera",
+      "cadence": "bajo demanda",
+      "status": "processed",
+      "lastRun": "2026-06-06T04:20:57.358Z",
+      "nextRun": "2026-06-14T04:20:57.358Z",
+      "steps": [
+        "solicitud escena",
+        "preproceso",
+        "fusion GIS",
+        "score riesgo"
+      ],
+      "runNow": true
+    },
+    {
+      "id": "job-saocom-ribera",
+      "name": "SAOCOM humedad ribera",
+      "sensor": "SAOCOM",
+      "productType": "SAR L-band humedad/inundabilidad",
+      "zoneId": "ribera",
+      "cadence": "cada 8 dias o evento critico",
+      "status": "processed",
+      "lastRun": "2026-06-06T04:20:57.817Z",
+      "nextRun": "2026-06-14T04:20:57.817Z",
+      "steps": [
+        "solicitud escena",
+        "preproceso",
+        "calculo humedad",
+        "fusion GIS",
+        "score riesgo"
+      ],
+      "runNow": true
+    },
+    {
+      "id": "job-saocom-yungas",
+      "name": "SAOCOM degradacion Yungas",
+      "sensor": "SAOCOM",
+      "productType": "SAR cambio estructural",
+      "zoneId": "yungas",
+      "cadence": "quincenal",
+      "status": "processed",
+      "lastRun": "2026-06-08T03:42:52.635Z",
+      "nextRun": "2026-06-16T03:42:52.635Z",
+      "steps": [
+        "escena SAR",
+        "mascara area piloto",
+        "deteccion cambio",
+        "validacion NDVI",
+        "reporte"
+      ],
+      "runNow": true
+    }
+  ],
+  "pipelineJobs": [
+    {
+      "id": "pipe-mq4o11ox-fa59ec",
+      "source": "CONAE SAOCOM + demo multifuente",
+      "status": "completed",
+      "zoneId": "ribera",
+      "startedAt": "2026-06-08T03:42:55.185Z",
+      "finishedAt": "2026-06-08T03:42:55.185Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq4o113g-087b34",
+      "source": "SAOCOM SAR L-band humedad/inundabilidad",
+      "status": "completed",
+      "zoneId": "urbana",
+      "startedAt": "2026-06-08T03:42:54.412Z",
+      "finishedAt": "2026-06-08T03:42:54.412Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq4o0zq3-9cdf31",
+      "source": "SAOCOM SAR cambio estructural",
+      "status": "completed",
+      "zoneId": "yungas",
+      "startedAt": "2026-06-08T03:42:52.635Z",
+      "finishedAt": "2026-06-08T03:42:52.635Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq4ny1fw-7ae10e",
+      "source": "SAOCOM SAR L-band humedad/inundabilidad",
+      "status": "completed",
+      "zoneId": "urbana",
+      "startedAt": "2026-06-08T03:40:34.892Z",
+      "finishedAt": "2026-06-08T03:40:34.892Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq38uv61-84e82f",
+      "source": "SAOCOM SAR L-band humedad/inundabilidad",
+      "status": "completed",
+      "zoneId": "urbana",
+      "startedAt": "2026-06-07T03:50:26.377Z",
+      "finishedAt": "2026-06-07T03:50:26.377Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq2pb0jq-5a07db",
+      "source": "CONAE SAOCOM + demo multifuente",
+      "status": "completed",
+      "zoneId": "yungas",
+      "startedAt": "2026-06-06T18:43:07.526Z",
+      "finishedAt": "2026-06-06T18:43:07.526Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq2p9bh7-9ce25f",
+      "source": "SAOCOM SAR L-band humedad/inundabilidad",
+      "status": "completed",
+      "zoneId": "urbana",
+      "startedAt": "2026-06-06T18:41:48.379Z",
+      "finishedAt": "2026-06-06T18:41:48.379Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq2nljpo-ef4bd4",
+      "source": "SAOCOM SAR L-band humedad/inundabilidad",
+      "status": "completed",
+      "zoneId": "urbana",
+      "startedAt": "2026-06-06T17:55:19.692Z",
+      "finishedAt": "2026-06-06T17:55:19.692Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq1ui9x8-b4b4e9",
+      "source": "SAOCOM SAR cambio estructural",
+      "status": "completed",
+      "zoneId": "yungas",
+      "startedAt": "2026-06-06T04:20:58.172Z",
+      "finishedAt": "2026-06-06T04:20:58.172Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq1ui9nd-acead1",
+      "source": "SAOCOM SAR L-band humedad/inundabilidad",
+      "status": "completed",
+      "zoneId": "ribera",
+      "startedAt": "2026-06-06T04:20:57.817Z",
+      "finishedAt": "2026-06-06T04:20:57.817Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq1ui9am-421b8a",
+      "source": "SAOCOM SAR L-band humedad/inundabilidad",
+      "status": "completed",
+      "zoneId": "ribera",
+      "startedAt": "2026-06-06T04:20:57.359Z",
+      "finishedAt": "2026-06-06T04:20:57.359Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq1ui8pn-79be35",
+      "source": "SAOCOM SAR L-band humedad/inundabilidad",
+      "status": "completed",
+      "zoneId": "urbana",
+      "startedAt": "2026-06-06T04:20:56.603Z",
+      "finishedAt": "2026-06-06T04:20:56.603Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq1uevqo-307270",
+      "source": "CONAE SAOCOM + demo multifuente",
+      "status": "completed",
+      "zoneId": "yungas",
+      "startedAt": "2026-06-06T04:18:19.824Z",
+      "finishedAt": "2026-06-06T04:18:19.824Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq1uec23-4e1716",
+      "source": "SAOCOM SAR cambio estructural",
+      "status": "completed",
+      "zoneId": "yungas",
+      "startedAt": "2026-06-06T04:17:54.315Z",
+      "finishedAt": "2026-06-06T04:17:54.315Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-mq1ue91c-e83653",
+      "source": "SAOCOM SAR cambio estructural",
+      "status": "completed",
+      "zoneId": "yungas",
+      "startedAt": "2026-06-06T04:17:50.400Z",
+      "finishedAt": "2026-06-06T04:17:50.400Z",
+      "steps": [
+        {
+          "name": "ingesta satelital",
+          "status": "done"
+        },
+        {
+          "name": "preproceso raster/SAR",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "publicacion dashboard",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "pipe-001",
+      "source": "Demo multifuente",
+      "status": "completed",
+      "zoneId": "ribera",
+      "startedAt": "2026-06-06T02:00:00.000Z",
+      "finishedAt": "2026-06-06T02:08:00.000Z",
+      "steps": [
+        {
+          "name": "ingesta",
+          "status": "done"
+        },
+        {
+          "name": "preproceso",
+          "status": "done"
+        },
+        {
+          "name": "fusion GIS",
+          "status": "done"
+        },
+        {
+          "name": "scoring IA",
+          "status": "done"
+        },
+        {
+          "name": "reporte",
+          "status": "done"
+        }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "id": "aud-mq5u0of1-a7665f",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-08T23:18:21.853Z"
+    },
+    {
+      "id": "aud-mq5tymwg-32da2a",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-08T23:16:46.576Z"
+    },
+    {
+      "id": "aud-mq4ouyi4-14bd16",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-08T04:06:10.732Z"
+    },
+    {
+      "id": "aud-mq4o28r3-1e107c",
+      "actor": "admin@savia.local",
+      "action": "community.create",
+      "detail": "Reporte comunitario: Agua estancada",
+      "createdAt": "2026-06-08T03:43:50.991Z"
+    },
+    {
+      "id": "aud-mq4o1ssw-070bf6",
+      "actor": "admin@savia.local",
+      "action": "report.generate",
+      "detail": "Reporte generado para Ribera del Rio Arias",
+      "createdAt": "2026-06-08T03:43:30.320Z"
+    },
+    {
+      "id": "aud-mq4o1kze-25291d",
+      "actor": "admin@savia.local",
+      "action": "alert.update",
+      "detail": "Alerta actualizada: Alerta preventiva territorial",
+      "createdAt": "2026-06-08T03:43:20.186Z"
+    },
+    {
+      "id": "aud-mq4o1jf8-10340d",
+      "actor": "admin@savia.local",
+      "action": "alert.create",
+      "detail": "Alerta creada: Alerta preventiva territorial",
+      "createdAt": "2026-06-08T03:43:18.164Z"
+    },
+    {
+      "id": "aud-mq4o11ox-11d9d0",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Ribera del Rio Arias",
+      "createdAt": "2026-06-08T03:42:55.185Z"
+    },
+    {
+      "id": "aud-mq4o113g-7db168",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM evento crítico",
+      "createdAt": "2026-06-08T03:42:54.412Z"
+    },
+    {
+      "id": "aud-mq4o113g-3db711",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Villa San Lorenzo urbana",
+      "createdAt": "2026-06-08T03:42:54.412Z"
+    },
+    {
+      "id": "aud-mq4o0zq3-2f6762",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM degradacion Yungas",
+      "createdAt": "2026-06-08T03:42:52.635Z"
+    },
+    {
+      "id": "aud-mq4o0zq3-2b3074",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Corredor de Yungas",
+      "createdAt": "2026-06-08T03:42:52.635Z"
+    },
+    {
+      "id": "aud-mq4o0sz4-a642a2",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: CONAE SAOCOM SAR L-band",
+      "createdAt": "2026-06-08T03:42:43.888Z"
+    },
+    {
+      "id": "aud-mq4o0rvu-635d8e",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: CONAE SAOCOM SAR L-band",
+      "createdAt": "2026-06-08T03:42:42.474Z"
+    },
+    {
+      "id": "aud-mq4o0rj4-b2fd4b",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Sentinel-2 NDVI multitemporal",
+      "createdAt": "2026-06-08T03:42:42.016Z"
+    },
+    {
+      "id": "aud-mq4o0r7r-7fc89c",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Landsat LST temperatura superficial",
+      "createdAt": "2026-06-08T03:42:41.607Z"
+    },
+    {
+      "id": "aud-mq4o0qu2-ea3468",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: VIIRS/MODIS focos de calor",
+      "createdAt": "2026-06-08T03:42:41.114Z"
+    },
+    {
+      "id": "aud-mq4o0qiy-a83b66",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Reportes comunitarios GPS",
+      "createdAt": "2026-06-08T03:42:40.714Z"
+    },
+    {
+      "id": "aud-mq4o0e6s-9055ff",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-08T03:42:24.724Z"
+    },
+    {
+      "id": "aud-mq4nyd6y-b44440",
+      "actor": "admin@savia.local",
+      "action": "report.generate",
+      "detail": "Reporte generado para Corredor de Yungas",
+      "createdAt": "2026-06-08T03:40:50.122Z"
+    },
+    {
+      "id": "aud-mq4ny8xw-3da323",
+      "actor": "admin@savia.local",
+      "action": "alert.create",
+      "detail": "Alerta creada: Alerta preventiva territorial",
+      "createdAt": "2026-06-08T03:40:44.612Z"
+    },
+    {
+      "id": "aud-mq4ny1fw-8ca353",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM evento crítico",
+      "createdAt": "2026-06-08T03:40:34.892Z"
+    },
+    {
+      "id": "aud-mq4ny1fw-777e8c",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Villa San Lorenzo urbana",
+      "createdAt": "2026-06-08T03:40:34.892Z"
+    },
+    {
+      "id": "aud-mq4nxz8n-e65b1e",
+      "actor": "admin@savia.local",
+      "action": "conae.job.create",
+      "detail": "Job CONAE creado: SAOCOM evento crítico",
+      "createdAt": "2026-06-08T03:40:32.039Z"
+    },
+    {
+      "id": "aud-mq4nxtgu-ba35b7",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Reportes comunitarios GPS",
+      "createdAt": "2026-06-08T03:40:24.558Z"
+    },
+    {
+      "id": "aud-mq4nxt6c-0285b6",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: VIIRS/MODIS focos de calor",
+      "createdAt": "2026-06-08T03:40:24.180Z"
+    },
+    {
+      "id": "aud-mq4nxsq8-17d835",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Landsat LST temperatura superficial",
+      "createdAt": "2026-06-08T03:40:23.600Z"
+    },
+    {
+      "id": "aud-mq4nxrx2-ce305e",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Sentinel-2 NDVI multitemporal",
+      "createdAt": "2026-06-08T03:40:22.550Z"
+    },
+    {
+      "id": "aud-mq4nxett-eb4551",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-08T03:40:05.585Z"
+    },
+    {
+      "id": "aud-mq4nfuea-941105",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-08T03:26:25.954Z"
+    },
+    {
+      "id": "aud-mq4nezcn-37300b",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-08T03:25:45.719Z"
+    },
+    {
+      "id": "aud-mq4ndm7f-6a0daf",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-08T03:24:42.027Z"
+    },
+    {
+      "id": "aud-mq4nbozy-f336ba",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-08T03:23:12.334Z"
+    },
+    {
+      "id": "aud-mq38uv61-113fa4",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM evento critico",
+      "createdAt": "2026-06-07T03:50:26.377Z"
+    },
+    {
+      "id": "aud-mq38uv61-2186cb",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Villa San Lorenzo urbana",
+      "createdAt": "2026-06-07T03:50:26.377Z"
+    },
+    {
+      "id": "aud-mq38soi2-e3e703",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-07T03:48:44.427Z"
+    },
+    {
+      "id": "aud-mq34oo7q-09871b",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-07T01:53:38.966Z"
+    },
+    {
+      "id": "aud-mq2pb7ci-604398",
+      "actor": "admin@savia.local",
+      "action": "report.generate",
+      "detail": "Reporte generado para Ribera del Rio Arias",
+      "createdAt": "2026-06-06T18:43:16.338Z"
+    },
+    {
+      "id": "aud-mq2pb3px-73dd0a",
+      "actor": "admin@savia.local",
+      "action": "report.generate",
+      "detail": "Reporte generado para Corredor de Yungas",
+      "createdAt": "2026-06-06T18:43:11.637Z"
+    },
+    {
+      "id": "aud-mq2pb0jq-2c80d6",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Corredor de Yungas",
+      "createdAt": "2026-06-06T18:43:07.526Z"
+    },
+    {
+      "id": "aud-mq2pasgx-e5a522",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-06T18:42:57.057Z"
+    },
+    {
+      "id": "aud-mq2pai12-b2551a",
+      "actor": "admin@savia.local",
+      "action": "community.create",
+      "detail": "Reporte comunitario: Agua estancada",
+      "createdAt": "2026-06-06T18:42:43.526Z"
+    },
+    {
+      "id": "aud-mq2p9bh7-5f20f5",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM evento critico",
+      "createdAt": "2026-06-06T18:41:48.379Z"
+    },
+    {
+      "id": "aud-mq2p9bh7-5ca67f",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Villa San Lorenzo urbana",
+      "createdAt": "2026-06-06T18:41:48.379Z"
+    },
+    {
+      "id": "aud-mq2npnut-ef60f1",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-06T17:58:31.685Z"
+    },
+    {
+      "id": "aud-mq2nnvzi-074e31",
+      "actor": "admin@savia.local",
+      "action": "community.create",
+      "detail": "Reporte comunitario: Agua estancada",
+      "createdAt": "2026-06-06T17:57:08.910Z"
+    },
+    {
+      "id": "aud-mq2nmcq9-ef0d67",
+      "actor": "admin@savia.local",
+      "action": "report.generate",
+      "detail": "Reporte generado para Ribera del Rio Arias",
+      "createdAt": "2026-06-06T17:55:57.297Z"
+    },
+    {
+      "id": "aud-mq2nljpo-ece57c",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM evento critico",
+      "createdAt": "2026-06-06T17:55:19.692Z"
+    },
+    {
+      "id": "aud-mq2nljpo-73b0c3",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Villa San Lorenzo urbana",
+      "createdAt": "2026-06-06T17:55:19.692Z"
+    },
+    {
+      "id": "aud-mq2nkoo2-992646",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Reportes comunitarios GPS",
+      "createdAt": "2026-06-06T17:54:39.458Z"
+    },
+    {
+      "id": "aud-mq2nkoe0-238ccc",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: VIIRS/MODIS focos de calor",
+      "createdAt": "2026-06-06T17:54:39.096Z"
+    },
+    {
+      "id": "aud-mq2nko5t-a69e26",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Landsat LST temperatura superficial",
+      "createdAt": "2026-06-06T17:54:38.801Z"
+    },
+    {
+      "id": "aud-mq2nknx0-afe32f",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Sentinel-2 NDVI multitemporal",
+      "createdAt": "2026-06-06T17:54:38.484Z"
+    },
+    {
+      "id": "aud-mq2hm5km-cd1835",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: CONAE SAOCOM SAR L-band",
+      "createdAt": "2026-06-06T15:07:50.326Z"
+    },
+    {
+      "id": "aud-mq2hm5d5-a8dffe",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Sentinel-2 NDVI multitemporal",
+      "createdAt": "2026-06-06T15:07:50.057Z"
+    },
+    {
+      "id": "aud-mq2hm4zt-e35278",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Landsat LST temperatura superficial",
+      "createdAt": "2026-06-06T15:07:49.577Z"
+    },
+    {
+      "id": "aud-mq2hm4ns-7818ac",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: VIIRS/MODIS focos de calor",
+      "createdAt": "2026-06-06T15:07:49.144Z"
+    },
+    {
+      "id": "aud-mq2hm4fh-e3ae8b",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Reportes comunitarios GPS",
+      "createdAt": "2026-06-06T15:07:48.845Z"
+    },
+    {
+      "id": "aud-mq2hm436-74c4a4",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Reportes comunitarios GPS",
+      "createdAt": "2026-06-06T15:07:48.402Z"
+    },
+    {
+      "id": "aud-mq2hm3s6-3f44f5",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: VIIRS/MODIS focos de calor",
+      "createdAt": "2026-06-06T15:07:48.006Z"
+    },
+    {
+      "id": "aud-mq2hm3j3-40eec8",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Landsat LST temperatura superficial",
+      "createdAt": "2026-06-06T15:07:47.679Z"
+    },
+    {
+      "id": "aud-mq2hm388-6dbf09",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: Sentinel-2 NDVI multitemporal",
+      "createdAt": "2026-06-06T15:07:47.288Z"
+    },
+    {
+      "id": "aud-mq2hm1gu-bbde39",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: CONAE SAOCOM SAR L-band",
+      "createdAt": "2026-06-06T15:07:45.006Z"
+    },
+    {
+      "id": "aud-mq2hm0lo-d306ea",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: CONAE SAOCOM SAR L-band",
+      "createdAt": "2026-06-06T15:07:43.884Z"
+    },
+    {
+      "id": "aud-mq2hlzy5-cf8bfa",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: CONAE SAOCOM SAR L-band",
+      "createdAt": "2026-06-06T15:07:43.037Z"
+    },
+    {
+      "id": "aud-mq2hloy7-5c1662",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-06T15:07:28.783Z"
+    },
+    {
+      "id": "aud-mq1ui9x9-7c2d5c",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM degradacion Yungas",
+      "createdAt": "2026-06-06T04:20:58.173Z"
+    },
+    {
+      "id": "aud-mq1ui9x9-97db56",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Corredor de Yungas",
+      "createdAt": "2026-06-06T04:20:58.173Z"
+    },
+    {
+      "id": "aud-mq1ui9nd-df1f98",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM humedad ribera",
+      "createdAt": "2026-06-06T04:20:57.817Z"
+    },
+    {
+      "id": "aud-mq1ui9nd-873c0e",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Ribera del Rio Arias",
+      "createdAt": "2026-06-06T04:20:57.817Z"
+    },
+    {
+      "id": "aud-mq1ui9an-e217cb",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM evento critico",
+      "createdAt": "2026-06-06T04:20:57.359Z"
+    },
+    {
+      "id": "aud-mq1ui9an-c06c08",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Ribera del Rio Arias",
+      "createdAt": "2026-06-06T04:20:57.359Z"
+    },
+    {
+      "id": "aud-mq1ui8pn-ee9a05",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM evento critico",
+      "createdAt": "2026-06-06T04:20:56.603Z"
+    },
+    {
+      "id": "aud-mq1ui8pn-919bcf",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Villa San Lorenzo urbana",
+      "createdAt": "2026-06-06T04:20:56.603Z"
+    },
+    {
+      "id": "aud-mq1ui6ii-815122",
+      "actor": "admin@savia.local",
+      "action": "conae.job.create",
+      "detail": "Job CONAE creado: SAOCOM evento critico",
+      "createdAt": "2026-06-06T04:20:53.754Z"
+    },
+    {
+      "id": "aud-mq1uh9jx-72768f",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-06T04:20:11.037Z"
+    },
+    {
+      "id": "aud-mq1uexwe-aa5909",
+      "actor": "admin@savia.local",
+      "action": "report.generate",
+      "detail": "Reporte generado para Corredor de Yungas",
+      "createdAt": "2026-06-06T04:18:22.622Z"
+    },
+    {
+      "id": "aud-mq1uevqo-b6a964",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Corredor de Yungas",
+      "createdAt": "2026-06-06T04:18:19.824Z"
+    },
+    {
+      "id": "aud-mq1uerzz-6165ea",
+      "actor": "admin@savia.local",
+      "action": "report.generate",
+      "detail": "Reporte generado para Corredor de Yungas",
+      "createdAt": "2026-06-06T04:18:14.975Z"
+    },
+    {
+      "id": "aud-mq1uec24-19e120",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM degradacion Yungas",
+      "createdAt": "2026-06-06T04:17:54.316Z"
+    },
+    {
+      "id": "aud-mq1uec24-bcdc10",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Corredor de Yungas",
+      "createdAt": "2026-06-06T04:17:54.316Z"
+    },
+    {
+      "id": "aud-mq1ue91c-b776fd",
+      "actor": "admin@savia.local",
+      "action": "conae.job.update",
+      "detail": "Job CONAE actualizado: SAOCOM degradacion Yungas",
+      "createdAt": "2026-06-06T04:17:50.400Z"
+    },
+    {
+      "id": "aud-mq1ue91c-ba208c",
+      "actor": "admin@savia.local",
+      "action": "pipeline.run",
+      "detail": "Pipeline ejecutado para Corredor de Yungas",
+      "createdAt": "2026-06-06T04:17:50.400Z"
+    },
+    {
+      "id": "aud-mq1ue703-1132e1",
+      "actor": "admin@savia.local",
+      "action": "conae.job.create",
+      "detail": "Job CONAE creado: SAOCOM evento critico",
+      "createdAt": "2026-06-06T04:17:47.763Z"
+    },
+    {
+      "id": "aud-mq1udzqb-cb4eaa",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: CONAE SAOCOM SAR L-band",
+      "createdAt": "2026-06-06T04:17:38.339Z"
+    },
+    {
+      "id": "aud-mq1udwsz-598bf1",
+      "actor": "admin@savia.local",
+      "action": "layer.update",
+      "detail": "Capa actualizada: CONAE SAOCOM SAR L-band",
+      "createdAt": "2026-06-06T04:17:34.547Z"
+    },
+    {
+      "id": "aud-mq1udp1c-b00ef1",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-06T04:17:24.481Z"
+    },
+    {
+      "id": "aud-001",
+      "actor": "system",
+      "action": "seed",
+      "detail": "Base inicial MVP S.A.V.I.A creada desde propuesta final.",
+      "createdAt": "2026-06-06T03:00:00.000Z"
+    }
+  ]
+}

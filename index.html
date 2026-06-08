@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S.A.V.I.A MVP | Plataforma de inteligencia territorial</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <section class="login-screen" id="login-screen">
+      <div class="login-visual">
+        <img src="assets/savia-logo-full.png" alt="Logo S.A.V.I.A" />
+      </div>
+      <form class="login-panel" id="login-form">
+        <p class="eyebrow">MVP operativo</p>
+        <h1>Sistema de Análisis y Vigilancia Inteligente Ambiental</h1>
+        <p>
+          Backend local, dashboard, administración, reportes IA y pipeline satelital preparado
+          para datos CONAE/SAOCOM.
+        </p>
+        <label>
+          Email
+          <input name="email" type="email" value="admin@savia.local" autocomplete="username" required />
+        </label>
+        <label>
+          Contraseña
+          <input name="password" type="password" value="savia2026" autocomplete="current-password" required />
+        </label>
+        <button class="primary-button" type="submit">Ingresar al MVP</button>
+        <small>Demo admin: admin@savia.local / savia2026</small>
+      </form>
+      <p class="section-copyright login-copyright">S.A.V.I.A 2026 c - todos los derechos reservados</p>
+    </section>
+
+    <div class="app-shell is-hidden" id="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="assets/savia-logo-mark.png" alt="Marca S.A.V.I.A" />
+          <div>
+            <p class="eyebrow">S.A.V.I.A</p>
+            <strong>AI + Space Data + GIS</strong>
+            <span id="sidebar-status">CONAE aprobado</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Navegación principal">
+          <button class="nav-item is-active" type="button" data-view="overview">Observatorio</button>
+          <button class="nav-item" type="button" data-view="conae">CONAE / Datos</button>
+          <button class="nav-item" type="button" data-view="risk">Riesgo territorial</button>
+          <button class="nav-item" type="button" data-view="alerts">Alertas</button>
+          <button class="nav-item" type="button" data-view="reports">Reportes IA</button>
+          <button class="nav-item" type="button" data-view="community">Comunidad</button>
+          <button class="nav-item" type="button" data-view="admin">Admin</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="eyebrow">Piloto</p>
+          <strong>San Lorenzo, Salta</strong>
+          <span>Captura + inteligencia + decisión</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="topbar-eyebrow">Plataforma GovTech / ClimateTech</p>
+            <h2 id="view-title">Observatorio territorial</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button" type="button" id="quick-pipeline">Ejecutar pipeline</button>
+            <button class="ghost-button amber" type="button" id="quick-report">Generar reporte</button>
+            <button class="ghost-button" type="button" id="logout-button">Cerrar sesión</button>
+          </div>
+        </header>
+
+        <section id="view-root" class="view-root" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

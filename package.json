@@ -1,0 +1,12 @@
+{
+  "name": "savia-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MVP local de S.A.V.I.A con backend, dashboard, panel admin y pipeline satelital demo.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/regression.test.js",
+    "check": "node --check server.js && node --check app.js && npm run test"
+  }
+}

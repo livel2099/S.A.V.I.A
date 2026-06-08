@@ -1,0 +1,10 @@
+Reporte IA - riesgo hídrico-sanitario en Corredor de Yungas
+Presion urbana creciente sobre ecosistemas sensibles y variacion de cobertura vegetal detectada en lectura multitemporal. El score territorial actual es 88/100 y la ruta recomendada es SAVIA ambiental.
+Evidencia:
+Variables: NDVI 0.51, NDWI 0.18, LST 33.2 C, humedad SAR 48%.
+Capas activas: CONAE SAOCOM SAR L-band, Sentinel-2 NDVI multitemporal, Landsat LST temperatura superficial, VIIRS/MODIS focos de calor, Reportes comunitarios GPS.
+Reportes comunitarios vinculados: 1.
+Recomendaciones:
+Priorizar analisis multitemporal NDVI con escenas CONAE/Sentinel.
+Cruzar expansion urbana con areas naturales y reportes locales.
+Generar reporte ambiental para decision municipal.
