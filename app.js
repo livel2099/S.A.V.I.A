@@ -19,12 +19,12 @@ const state = {
 
 const viewMeta = {
   overview: ["Observatorio territorial", "Captura + inteligencia + decisión"],
-  conae: ["CONAE / Datos", "Pipeline satelital y radar SAR"],
+  conae: ["Datos satelitales", "Pipeline satelital y radar SAR"],
   risk: ["Riesgo territorial", "Modelo ambiental-sanitario"],
   alerts: ["Alertas tempranas", "Triage, revisión humana y acción"],
   reports: ["Reportes IA", "Informes automáticos accionables"],
   community: ["Comunidad", "Validación territorial georreferenciada"],
-  admin: ["Admin", "Usuarios, gobernanza y configuración"]
+  admin: ["Gestion", "Usuarios, gobernanza y configuracion"]
 };
 
 const SALTA_MAP_PATH =
@@ -54,6 +54,40 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
+
+function publicText(value) {
+  return String(value ?? "")
+    .replaceAll("CONAE Argentina", "Proveedor satelital")
+    .replaceAll("CONAE / SAOCOM", "Datos satelitales")
+    .replaceAll("CONAE/SAOCOM", "datos satelitales")
+    .replaceAll("CONAE SAOCOM", "radar SAR")
+    .replaceAll("CONAE", "fuente satelital")
+    .replaceAll("aprobado - pendiente credenciales", "listo para configurar")
+    .replaceAll("Credenciales", "Parametros de integracion")
+    .replaceAll("credenciales", "parametros de integracion")
+    .replaceAll("aprobado", "listo")
+    .replaceAll("admin@savia.local", "equipo interno")
+    .replaceAll("conae@savia.local", "enlace de datos")
+    .replaceAll("operador@savia.local", "operacion territorial")
+    .replaceAll("conae.job", "job.satelital")
+    .replaceAll("Administracion", "Gestion")
+    .replaceAll("Administrador", "Gestion")
+    .replaceAll("administrador", "rol habilitado")
+    .replaceAll("Admin", "Gestion")
+    .replaceAll("admin", "gestion")
+    .replaceAll("operator", "operacion")
+    .replaceAll("partner", "integracion");
+}
+
+function escapePublic(value) {
+  return escapeHtml(publicText(value));
+}
+
+function publicStatus(status) {
+  if (status === "aprobado") return "listo";
+  if (status === "credenciales recibidas") return "configurado";
+  return publicText(status || "en configuracion");
 }
 
 function clamp(value, min, max) {
@@ -213,7 +247,7 @@ function render() {
   document.getElementById("view-title").textContent = title;
   document.getElementById("topbar-eyebrow").textContent = eyebrow;
   document.getElementById("sidebar-status").textContent =
-    state.overview?.settings?.approval?.status === "aprobado" ? "CONAE aprobado" : "CONAE en configuración";
+    state.overview?.settings?.approval?.status === "aprobado" ? "Integracion satelital lista" : "Integracion en configuracion";
   document.querySelectorAll(".nav-item").forEach((item) => {
     item.classList.toggle("is-active", item.dataset.view === state.activeView);
   });
@@ -261,7 +295,7 @@ function renderMetrics() {
     ["Riesgo promedio", kpis.avgRisk, "score territorial", "02"],
     ["Alertas activas", kpis.activeAlerts, "triage operativo", "03"],
     ["Capas activas", kpis.activeLayers, "Space Data + GIS", "04"],
-    ["Jobs CONAE", kpis.conaeJobs, "SAOCOM / SAR", "05"],
+    ["Jobs satelitales", kpis.conaeJobs, "Radar SAR", "05"],
     ["Reportes locales", kpis.communityReports, "validación comunitaria", "06"],
     ["Zonas críticas", kpis.criticalZones, "requieren revisión", "07"],
     ["Pipeline abierto", kpis.openPipeline, "procesamiento", "08"]
@@ -399,7 +433,7 @@ function renderZoneDetail() {
           .join("")}
       </div>
       <ol class="timeline">
-        ${zone.recommendations.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+        ${zone.recommendations.map((item) => `<li>${escapePublic(item)}</li>`).join("")}
       </ol>
     </aside>
   `;
@@ -411,7 +445,7 @@ function renderOverview() {
     ${renderHeading(
       "Observatorio S.A.V.I.A",
       "Panel operativo para transformar datos satelitales, ambientales, climáticos, territoriales y comunitarios en decisiones preventivas.",
-      `${approval.provider}: ${approval.status}`
+      `Integracion satelital: ${publicStatus(approval.status)}`
     )}
     ${renderMetrics()}
     <section class="dashboard-grid">
@@ -421,7 +455,7 @@ function renderOverview() {
             <p class="eyebrow">Mapa real · piloto</p>
             <h3>Salta, Argentina</h3>
           </div>
-          <span class="source-tag">IGN/Georef + CONAE + GIS</span>
+          <span class="source-tag">IGN/Georef + Space Data + GIS</span>
         </div>
         ${renderMap()}
       </article>
@@ -436,8 +470,8 @@ function renderOverview() {
               (layer) => `
                 <label class="table-row">
                   <div>
-                    <strong>${escapeHtml(layer.name)}</strong>
-                    <span>${escapeHtml(layer.source)} · ${escapeHtml(layer.type)} · confianza ${layer.confidence}%</span>
+                    <strong>${escapePublic(layer.name)}</strong>
+                    <span>${escapePublic(layer.source)} · ${escapePublic(layer.type)} · confianza ${layer.confidence}%</span>
                   </div>
                   <input type="checkbox" data-layer-toggle="${layer.id}" ${layer.enabled ? "checked" : ""} />
                 </label>`
@@ -463,21 +497,21 @@ function renderConae() {
   const approval = state.overview.settings.approval;
   return `
     ${renderHeading(
-      "Pipeline CONAE / SAOCOM",
+      "Pipeline satelital / SAR",
       "Módulo preparado para recibir imágenes satelitales y radar SAR, procesarlas y publicar variables en el dashboard.",
-      "Acceso aprobado"
+      "Integracion lista"
     )}
     <section class="grid-3">
       <article class="panel">
-        <p class="eyebrow">Aprobación</p>
-        <h3>${approval.provider}</h3>
-        <p>${approval.scope}</p>
-        <span class="status-pill green">${approval.status}</span>
+        <p class="eyebrow">Integracion</p>
+        <h3>${escapePublic(approval.provider)}</h3>
+        <p>${escapePublic(approval.scope)}</p>
+        <span class="status-pill green">${escapeHtml(publicStatus(approval.status))}</span>
       </article>
       <article class="panel">
         <p class="eyebrow">Próximo hito</p>
         <h3>Onboarding técnico</h3>
-        <p>${approval.nextMilestone}</p>
+        <p>${escapePublic(approval.nextMilestone)}</p>
       </article>
       <article class="panel">
         <p class="eyebrow">Pipeline</p>
@@ -497,8 +531,8 @@ function renderConae() {
               (job) => `
               <div class="table-row">
                 <div>
-                  <strong>${escapeHtml(job.name)}</strong>
-                  <span>${escapeHtml(job.sensor)} · ${escapeHtml(job.productType)} · ${escapeHtml(zoneById(job.zoneId).name)}</span>
+                  <strong>${escapePublic(job.name)}</strong>
+                  <span>${escapePublic(job.sensor)} · ${escapePublic(job.productType)} · ${escapeHtml(zoneById(job.zoneId).name)}</span>
                   <span>Última corrida: ${formatDate(job.lastRun)} · Próxima: ${formatDate(job.nextRun)}</span>
                 </div>
                 <button class="small-button" type="button" data-run-conae-job="${job.id}">Correr</button>
@@ -508,7 +542,7 @@ function renderConae() {
         </div>
       </article>
       <form class="panel" id="conae-job-form">
-        <div class="panel-header"><div><p class="eyebrow">Nuevo producto</p><h3>Registrar job CONAE</h3></div></div>
+        <div class="panel-header"><div><p class="eyebrow">Nuevo producto</p><h3>Registrar job satelital</h3></div></div>
         <div class="form-grid">
           <label>Nombre<input name="name" value="SAOCOM evento crítico" required /></label>
           <label>Sensor<input name="sensor" value="SAOCOM" required /></label>
@@ -519,7 +553,7 @@ function renderConae() {
         <button class="primary-button" type="submit">Crear job</button>
       </form>
     </section>
-    ${renderSectionCopyright("CONAE / Datos")}
+    ${renderSectionCopyright("Datos satelitales")}
   `;
 }
 
@@ -607,13 +641,13 @@ function renderReportDoc(report = state.reports[0]) {
   if (!report) return `<p>No hay reportes generados todavía.</p>`;
   return `
     <div class="report-doc">
-      <h3>${escapeHtml(report.title)}</h3>
+      <h3>${escapePublic(report.title)}</h3>
       <span class="${report.severity === "R4" ? "badge red" : "badge amber"}">${report.severity}</span>
-      <p>${escapeHtml(report.summary)}</p>
+      <p>${escapePublic(report.summary)}</p>
       <strong>Evidencia</strong>
-      <ul>${(report.evidence || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+      <ul>${(report.evidence || []).map((item) => `<li>${escapePublic(item)}</li>`).join("")}</ul>
       <strong>Recomendaciones</strong>
-      <ul>${(report.recommendations || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+      <ul>${(report.recommendations || []).map((item) => `<li>${escapePublic(item)}</li>`).join("")}</ul>
     </div>
   `;
 }
@@ -640,7 +674,7 @@ function renderReports() {
             (report) => `
               <article>
                 <div class="panel-header">
-                  <div><h4>${escapeHtml(report.title)}</h4><p>${formatDate(report.createdAt)} · ${escapeHtml(report.createdBy)}</p></div>
+                  <div><h4>${escapePublic(report.title)}</h4><p>${formatDate(report.createdAt)} · ${escapePublic(report.createdBy)}</p></div>
                   <button class="small-button" type="button" data-export-report="${report.id}">Exportar</button>
                 </div>
               </article>`
@@ -691,29 +725,29 @@ function renderCommunity() {
 function renderAdmin() {
   if (state.user?.role !== "admin") {
     return `
-      ${renderHeading("Admin", "Esta vista requiere rol administrador.", "Acceso restringido")}
-      ${renderSectionCopyright("Admin")}
+      ${renderHeading("Gestion", "Esta vista requiere un rol habilitado.", "Acceso restringido")}
+      ${renderSectionCopyright("Gestion")}
     `;
   }
   const approval = state.overview.settings.approval;
   return `
-    ${renderHeading("Panel administrador", "Gestión de usuarios, configuración, auditoría y gobernanza del MVP.", "Admin activo")}
+    ${renderHeading("Panel de gestion", "Usuarios, configuracion, auditoria y gobernanza del MVP.", "Gestion activa")}
     <section class="admin-grid">
       <article class="panel">
         <div class="panel-header">
-          <div><p class="eyebrow">Gobernanza</p><h3>${approval.provider}</h3></div>
-          <button class="small-button" type="button" data-credentials-ready>Credenciales recibidas</button>
+          <div><p class="eyebrow">Gobernanza</p><h3>${escapePublic(approval.provider)}</h3></div>
+          <button class="small-button" type="button" data-credentials-ready>Configurar integracion</button>
         </div>
-        <p>${approval.scope}</p>
-        <span class="status-pill green">${approval.status}</span>
+        <p>${escapePublic(approval.scope)}</p>
+        <span class="status-pill green">${escapeHtml(publicStatus(approval.status))}</span>
       </article>
       <form class="panel" id="user-form">
         <div class="panel-header"><div><p class="eyebrow">Usuarios</p><h3>Crear acceso</h3></div></div>
         <div class="form-grid">
           <label>Nombre<input name="name" required /></label>
           <label>Email<input name="email" type="email" required /></label>
-          <label>Rol<select name="role"><option>operator</option><option>partner</option><option>admin</option></select></label>
-          <label>Contraseña<input name="password" value="savia2026" /></label>
+          <label>Rol<select name="role"><option value="operator">operacion</option><option value="partner">integracion</option><option value="admin">gestion</option></select></label>
+          <label>Clave temporal<input name="password" type="password" autocomplete="new-password" /></label>
         </div>
         <button class="primary-button" type="submit">Crear usuario</button>
       </form>
@@ -722,17 +756,17 @@ function renderAdmin() {
       <article class="panel">
         <div class="panel-header"><div><p class="eyebrow">Usuarios activos</p><h3>Roles</h3></div></div>
         <div class="layer-list">
-          ${state.users.map((user) => `<div class="table-row"><div><strong>${escapeHtml(user.name)}</strong><span>${escapeHtml(user.email)} · ${escapeHtml(user.role)} · ${escapeHtml(user.status)}</span></div></div>`).join("")}
+          ${state.users.map((user) => `<div class="table-row"><div><strong>${escapePublic(user.name)}</strong><span>${escapePublic(user.email)} · ${escapePublic(user.role)} · ${escapePublic(user.status)}</span></div></div>`).join("")}
         </div>
       </article>
       <article class="panel">
         <div class="panel-header"><div><p class="eyebrow">Auditoría</p><h3>Últimos eventos</h3></div></div>
         <div class="audit-list">
-          ${state.audit.slice(0, 8).map((item) => `<article><strong>${escapeHtml(item.action)}</strong><p>${escapeHtml(item.actor)} · ${formatDate(item.createdAt)} · ${escapeHtml(item.detail)}</p></article>`).join("")}
+          ${state.audit.slice(0, 8).map((item) => `<article><strong>${escapePublic(item.action)}</strong><p>${escapePublic(item.actor)} · ${formatDate(item.createdAt)} · ${escapePublic(item.detail)}</p></article>`).join("")}
         </div>
       </article>
     </section>
-    ${renderSectionCopyright("Admin")}
+    ${renderSectionCopyright("Gestion")}
   `;
 }
 
@@ -783,7 +817,7 @@ async function handleSubmit(event) {
   if (form.id === "conae-job-form") {
     event.preventDefault();
     await api("/api/admin/conae-jobs", { method: "POST", body: Object.fromEntries(new FormData(form)) });
-    await refreshAndRender("Job CONAE creado.");
+    await refreshAndRender("Job satelital creado.");
     return;
   }
 
@@ -819,7 +853,7 @@ async function handleClick(event) {
   if (target.id === "quick-pipeline" || target.dataset.runPipeline !== undefined) {
     await api("/api/pipeline/run-demo", {
       method: "POST",
-      body: { zoneId: state.selectedZone, source: "CONAE SAOCOM + demo multifuente" }
+      body: { zoneId: state.selectedZone, source: "radar SAR + demo multifuente" }
     });
     await refreshAndRender("Pipeline ejecutado y score actualizado.");
     return;
@@ -840,7 +874,7 @@ async function handleClick(event) {
       method: "PATCH",
       body: { runNow: true }
     });
-    await refreshAndRender("Job CONAE procesado en modo demo.");
+    await refreshAndRender("Job satelital procesado en modo demo.");
     return;
   }
 
@@ -873,9 +907,9 @@ async function handleClick(event) {
   if (target.dataset.credentialsReady !== undefined) {
     await api("/api/admin/settings", {
       method: "PATCH",
-      body: { approval: { status: "credenciales recibidas", nextMilestone: "Automatizar ingesta CONAE y calibrar productos SAR." } }
+      body: { approval: { status: "credenciales recibidas", nextMilestone: "Automatizar ingesta satelital y calibrar productos SAR." } }
     });
-    await refreshAndRender("Estado CONAE actualizado.");
+    await refreshAndRender("Estado de integracion actualizado.");
   }
 }
 

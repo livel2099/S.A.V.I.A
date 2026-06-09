@@ -151,11 +151,169 @@ textarea:focus-visible {
   animation-direction: reverse;
 }
 
-.login-visual img {
+.login-logo-system {
   position: relative;
   z-index: 1;
   width: min(820px, 92%);
+  aspect-ratio: 1050 / 975;
+  isolation: isolate;
+  animation: logoSystemFloat 8s ease-in-out infinite;
+}
+
+.login-logo-system img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
   border-radius: 8px;
+  filter:
+    drop-shadow(0 0 18px rgba(51, 218, 255, 0.22))
+    drop-shadow(0 0 30px rgba(143, 240, 106, 0.16));
+  animation: logoGlowBreath 5.4s ease-in-out infinite;
+}
+
+.logo-circuit-overlay,
+.logo-scanline,
+.logo-core-pulse {
+  position: absolute;
+  pointer-events: none;
+}
+
+.logo-circuit-overlay {
+  inset: 0;
+  z-index: 4;
+  overflow: visible;
+  mix-blend-mode: screen;
+}
+
+.logo-trace {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+  stroke-dasharray: 78 22 18 340;
+  stroke-dashoffset: 0;
+  opacity: 0.82;
+  animation: logoTraceFlow var(--trace-duration, 5s) linear var(--trace-delay, 0s) infinite;
+}
+
+.logo-trace.wide {
+  stroke-width: 8;
+  stroke-dasharray: 110 32 24 470;
+}
+
+.logo-trace.thin {
+  stroke-width: 3;
+  stroke-dasharray: 46 18 12 260;
+}
+
+.logo-trace.stem {
+  stroke-width: 7;
+  stroke-dasharray: 54 18 12 310;
+}
+
+.logo-trace.green {
+  stroke: var(--green);
+}
+
+.logo-trace.cyan {
+  stroke: var(--cyan);
+}
+
+.logo-trace.amber {
+  stroke: var(--amber);
+}
+
+.logo-trace.white {
+  stroke: rgba(244, 255, 249, 0.9);
+}
+
+.logo-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  fill: rgba(244, 255, 249, 0.95);
+  stroke-width: 4;
+  animation: logoNodePulse 2.4s ease-in-out infinite;
+}
+
+.logo-node.small {
+  stroke-width: 3;
+  animation-duration: 1.7s;
+}
+
+.logo-node.green {
+  stroke: var(--green);
+  filter: drop-shadow(0 0 18px rgba(143, 240, 106, 0.78));
+}
+
+.logo-node.cyan {
+  stroke: var(--cyan);
+  filter: drop-shadow(0 0 18px rgba(51, 218, 255, 0.78));
+}
+
+.logo-node.amber {
+  stroke: var(--amber);
+  filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.78));
+}
+
+.logo-energy-nodes .logo-node:nth-child(2n) {
+  animation-delay: -0.8s;
+}
+
+.logo-energy-nodes .logo-node:nth-child(3n) {
+  animation-delay: -1.4s;
+}
+
+.logo-packet {
+  opacity: 0.95;
+  animation: logoPacketFlicker 1.1s ease-in-out infinite alternate;
+}
+
+.logo-packet.green {
+  fill: var(--green);
+}
+
+.logo-packet.cyan {
+  fill: var(--cyan);
+}
+
+.logo-packet.amber {
+  fill: var(--amber);
+}
+
+.logo-scanline {
+  z-index: 5;
+  inset: 5% 9%;
+  overflow: hidden;
+  border-radius: 8px;
+  mix-blend-mode: screen;
+}
+
+.logo-scanline::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, transparent, rgba(51, 218, 255, 0.26), rgba(143, 240, 106, 0.18), transparent),
+    linear-gradient(180deg, transparent 0 44%, rgba(244, 255, 249, 0.36) 48%, transparent 54%);
+  transform: translateY(-105%);
+  animation: logoScanSweep 4.7s cubic-bezier(0.55, 0, 0.24, 1) infinite;
+}
+
+.logo-core-pulse {
+  z-index: 3;
+  left: 50%;
+  top: 41%;
+  width: 58%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(51, 218, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.88);
+  box-shadow:
+    inset 0 0 30px rgba(51, 218, 255, 0.08),
+    0 0 42px rgba(143, 240, 106, 0.08);
+  mix-blend-mode: screen;
+  animation: logoCorePulse 3.8s ease-in-out infinite;
 }
 
 .login-panel {
@@ -1122,6 +1280,86 @@ textarea {
   }
 }
 
+@keyframes logoSystemFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes logoGlowBreath {
+  0%,
+  100% {
+    filter:
+      drop-shadow(0 0 18px rgba(51, 218, 255, 0.22))
+      drop-shadow(0 0 30px rgba(143, 240, 106, 0.16));
+  }
+  50% {
+    filter:
+      drop-shadow(0 0 28px rgba(51, 218, 255, 0.38))
+      drop-shadow(0 0 46px rgba(143, 240, 106, 0.26));
+  }
+}
+
+@keyframes logoTraceFlow {
+  to {
+    stroke-dashoffset: -900;
+  }
+}
+
+@keyframes logoNodePulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.84);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes logoPacketFlicker {
+  from {
+    opacity: 0.48;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logoScanSweep {
+  0% {
+    opacity: 0;
+    transform: translateY(-105%);
+  }
+  14% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+}
+
+@keyframes logoCorePulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  50% {
+    opacity: 0.74;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+}
+
 @keyframes lineSweep {
   0%,
   100% {
@@ -1194,6 +1432,22 @@ textarea {
   100% {
     transform: translateY(650px);
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-logo-system,
+  .login-logo-system img,
+  .logo-trace,
+  .logo-node,
+  .logo-packet,
+  .logo-scanline::before,
+  .logo-core-pulse {
+    animation: none;
+  }
+
+  .logo-circuit-overlay {
+    opacity: 0.5;
   }
 }
 

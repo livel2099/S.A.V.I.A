@@ -13,7 +13,7 @@
     "riskFormula": "Riesgo = Amenaza ambiental + Exposicion + Vulnerabilidad - Capacidad de respuesta",
     "retentionDays": 180,
     "humanReviewRequired": true,
-    "updatedAt": "2026-06-08T23:18:21.853Z"
+    "updatedAt": "2026-06-09T02:24:07.398Z"
   },
   "users": [
     {
@@ -1051,6 +1051,13 @@
     }
   ],
   "audit": [
+    {
+      "id": "aud-mq60nkdi-077a84",
+      "actor": "admin@savia.local",
+      "action": "auth.login",
+      "detail": "Inicio de sesion demo",
+      "createdAt": "2026-06-09T02:24:07.398Z"
+    },
     {
       "id": "aud-mq5u0of1-a7665f",
       "actor": "admin@savia.local",

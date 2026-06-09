@@ -13,25 +13,101 @@
 
     <section class="login-screen" id="login-screen">
       <div class="login-visual">
-        <img src="assets/savia-logo-full.png" alt="Logo S.A.V.I.A" />
+        <div class="login-logo-system">
+          <img src="assets/savia-logo-full.png" alt="Logo S.A.V.I.A" />
+          <svg class="logo-circuit-overlay" viewBox="0 0 1050 975" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="logo-circuit-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur"></feGaussianBlur>
+                <feMerge>
+                  <feMergeNode in="blur"></feMergeNode>
+                  <feMergeNode in="SourceGraphic"></feMergeNode>
+                </feMerge>
+              </filter>
+              <linearGradient id="logo-green-blue" x1="18%" y1="18%" x2="84%" y2="78%">
+                <stop offset="0%" stop-color="#8ff06a"></stop>
+                <stop offset="48%" stop-color="#22f2a5"></stop>
+                <stop offset="100%" stop-color="#33daff"></stop>
+              </linearGradient>
+              <linearGradient id="logo-amber-blue" x1="68%" y1="12%" x2="84%" y2="82%">
+                <stop offset="0%" stop-color="#ffd166"></stop>
+                <stop offset="52%" stop-color="#33daff"></stop>
+                <stop offset="100%" stop-color="#1b84ff"></stop>
+              </linearGradient>
+            </defs>
+
+            <g class="logo-ring-traces" filter="url(#logo-circuit-glow)">
+              <path class="logo-trace green wide" style="--trace-duration: 7.2s; --trace-delay: -1s" d="M446 95C298 130 214 260 218 426C222 548 290 650 438 688"></path>
+              <path class="logo-trace cyan wide" style="--trace-duration: 8.8s; --trace-delay: -4s" d="M564 92C704 112 808 242 810 413C811 534 748 635 600 704"></path>
+              <path class="logo-trace amber" style="--trace-duration: 5.4s; --trace-delay: -2s" d="M564 96C664 106 746 166 784 251"></path>
+            </g>
+
+            <g class="logo-leaf-traces" filter="url(#logo-circuit-glow)">
+              <path class="logo-trace white stem" style="--trace-duration: 4.4s; --trace-delay: 0s" d="M526 703L526 122"></path>
+              <path class="logo-trace green" style="--trace-duration: 5.2s; --trace-delay: -1.4s" d="M526 500L454 437L454 322"></path>
+              <path class="logo-trace cyan" style="--trace-duration: 4.6s; --trace-delay: -2.2s" d="M526 600L628 500L628 382L690 320"></path>
+              <path class="logo-trace cyan" style="--trace-duration: 4.1s; --trace-delay: -0.7s" d="M526 690L636 592L636 508L692 452"></path>
+              <path class="logo-trace white" style="--trace-duration: 4.9s; --trace-delay: -3.1s" d="M526 424L575 373L575 290L628 240"></path>
+              <path class="logo-trace green thin" style="--trace-duration: 6s; --trace-delay: -2.7s" d="M388 640L319 582L319 480"></path>
+            </g>
+
+            <g class="logo-digital-branch" filter="url(#logo-circuit-glow)">
+              <path class="logo-trace cyan wide" style="--trace-duration: 3.8s; --trace-delay: -0.6s" d="M532 704C579 612 633 548 704 524L784 497L828 452"></path>
+              <path class="logo-trace cyan" style="--trace-duration: 4.2s; --trace-delay: -1.9s" d="M547 704C580 626 620 592 704 551L744 552L782 522"></path>
+              <path class="logo-trace amber" style="--trace-duration: 5.1s; --trace-delay: -3.5s" d="M710 518L720 472L720 420"></path>
+              <path class="logo-trace cyan thin" style="--trace-duration: 5.8s; --trace-delay: -2.9s" d="M583 704C609 646 645 620 704 608"></path>
+            </g>
+
+            <g class="logo-energy-nodes" filter="url(#logo-circuit-glow)">
+              <circle class="logo-node green" cx="526" cy="84" r="13"></circle>
+              <circle class="logo-node amber" cx="775" cy="250" r="11"></circle>
+              <circle class="logo-node cyan" cx="804" cy="481" r="12"></circle>
+              <circle class="logo-node green" cx="314" cy="621" r="11"></circle>
+              <circle class="logo-node cyan" cx="598" cy="699" r="12"></circle>
+              <circle class="logo-node cyan small" cx="636" cy="372" r="7"></circle>
+              <circle class="logo-node cyan small" cx="692" cy="452" r="7"></circle>
+              <circle class="logo-node cyan small" cx="720" cy="420" r="7"></circle>
+            </g>
+
+            <g class="logo-data-packets" filter="url(#logo-circuit-glow)">
+              <circle class="logo-packet green" r="6">
+                <animateMotion dur="3.4s" repeatCount="indefinite" path="M526 703L526 122"></animateMotion>
+              </circle>
+              <circle class="logo-packet cyan" r="5">
+                <animateMotion dur="4.2s" begin="-1.2s" repeatCount="indefinite" path="M532 704C579 612 633 548 704 524L784 497L828 452"></animateMotion>
+              </circle>
+              <circle class="logo-packet amber" r="5">
+                <animateMotion dur="5.6s" begin="-2.5s" repeatCount="indefinite" path="M564 96C664 106 746 166 784 251"></animateMotion>
+              </circle>
+              <circle class="logo-packet green" r="5">
+                <animateMotion dur="6.3s" begin="-4s" repeatCount="indefinite" path="M446 95C298 130 214 260 218 426C222 548 290 650 438 688"></animateMotion>
+              </circle>
+              <circle class="logo-packet cyan" r="4">
+                <animateMotion dur="4.9s" begin="-3s" repeatCount="indefinite" path="M526 600L628 500L628 382L690 320"></animateMotion>
+              </circle>
+            </g>
+          </svg>
+          <span class="logo-scanline" aria-hidden="true"></span>
+          <span class="logo-core-pulse" aria-hidden="true"></span>
+        </div>
       </div>
       <form class="login-panel" id="login-form">
         <p class="eyebrow">MVP operativo</p>
         <h1>Sistema de Análisis y Vigilancia Inteligente Ambiental</h1>
         <p>
-          Backend local, dashboard, administración, reportes IA y pipeline satelital preparado
-          para datos CONAE/SAOCOM.
+          Observatorio territorial, reportes IA y pipeline satelital preparado
+          para integraciones privadas.
         </p>
         <label>
           Email
-          <input name="email" type="email" value="admin@savia.local" autocomplete="username" required />
+          <input name="email" type="email" autocomplete="username" required />
         </label>
         <label>
           Contraseña
-          <input name="password" type="password" value="savia2026" autocomplete="current-password" required />
+          <input name="password" type="password" autocomplete="current-password" required />
         </label>
         <button class="primary-button" type="submit">Ingresar al MVP</button>
-        <small>Demo admin: admin@savia.local / savia2026</small>
+        <small>Acceso interno autorizado.</small>
       </form>
       <p class="section-copyright login-copyright">S.A.V.I.A 2026 c - todos los derechos reservados</p>
     </section>
@@ -43,18 +119,18 @@
           <div>
             <p class="eyebrow">S.A.V.I.A</p>
             <strong>AI + Space Data + GIS</strong>
-            <span id="sidebar-status">CONAE aprobado</span>
+            <span id="sidebar-status">Integracion satelital lista</span>
           </div>
         </div>
 
         <nav class="nav-list" aria-label="Navegación principal">
           <button class="nav-item is-active" type="button" data-view="overview">Observatorio</button>
-          <button class="nav-item" type="button" data-view="conae">CONAE / Datos</button>
+          <button class="nav-item" type="button" data-view="conae">Datos satelitales</button>
           <button class="nav-item" type="button" data-view="risk">Riesgo territorial</button>
           <button class="nav-item" type="button" data-view="alerts">Alertas</button>
           <button class="nav-item" type="button" data-view="reports">Reportes IA</button>
           <button class="nav-item" type="button" data-view="community">Comunidad</button>
-          <button class="nav-item" type="button" data-view="admin">Admin</button>
+          <button class="nav-item" type="button" data-view="admin">Gestion</button>
         </nav>
 
         <div class="sidebar-card">
